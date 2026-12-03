@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # First ask the user to enter the id of the user
 read -p "Please give me the ID of the member you want to delete: " theID
 
@@ -9,4 +10,4 @@ if ! [[ $theID =~ $con ]]; then
 fi
 
 # If all given values are valid, start the transfer
-curl -X DELETE https://easyverein.com/api/stable/member/$theID/ -H 'Authorization: Bearer <YOUR-API-KEY>'
+curl -X DELETE https://easyverein.com/api/v3.0/member/$theID/ -H 'Authorization: Bearer <YOUR-API-KEY>'
