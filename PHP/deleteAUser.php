@@ -1,7 +1,7 @@
 <?php
 
 # Set the API version
-$apiVersion = 'stable'
+$apiVersion = 'stable';
 
 # First ask the user to enter the id of the user
 $memberID = readline("Please enter the member ID: ");

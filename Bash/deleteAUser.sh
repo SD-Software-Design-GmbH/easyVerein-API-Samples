@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # First ask the user to enter the id of the user
 read -p "Please give me the ID of the member you want to delete: " theID
 

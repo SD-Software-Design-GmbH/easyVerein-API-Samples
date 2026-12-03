@@ -1,7 +1,7 @@
 <?php
 
 # Set the API version
-$apiVersion = 'stable'
+$apiVersion = 'stable';
 
 # First ask the user to enter a path to a json and the id of the user
 $input = readline("Enter the path to a JSON: ");
@@ -21,5 +21,5 @@ $opts = [
 $context = stream_context_create($opts);
 # Execute the request
 $content = file_get_contents('https://easyverein.com/api/' . $apiVersion . '/member/', false, $context);
-echo $content->http_response_code;
+echo $content;
 ?>

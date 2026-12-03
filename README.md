@@ -4,7 +4,7 @@ Der hier zur Verfügung gestellte Code dient lediglich der Einarbeitung in die [
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-In allen Beispielen muss `<YOUR-API-KEY>` durch einen eigenen API-Schlüssel ersetzt werden. Den Schlüssel erzeugt man in easyVerein unter Einstellungen → easyVerein API. Ab v2.0 der API muss er nach einer bestimmten Zeit erneuert werden, ein Beispiel dafür gibt es [hier](Python3/API_v3_0/refresh_token.py).
+In allen Beispielen muss `<YOUR-API-KEY>` durch einen eigenen API-Schlüssel ersetzt werden. Den Schlüssel erzeugt man in easyVerein unter Einstellungen → easyVerein API. Der Schlüssel läuft nach 30 Tagen ab und lässt sich ab Tag 15 über den Endpunkt `refresh-token` erneuern, ein Beispiel dafür gibt es [hier](Python3/API_v3_0/refresh_token.py).
 
 ## Inhalt
 

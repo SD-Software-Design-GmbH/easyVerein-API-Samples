@@ -117,6 +117,27 @@ export async function uploadFile (endpoint, id, file, fieldName, onError = (res)
     return await _handleResponse(res, onError)
 }
 
+/**
+ * Replace the token by a new one
+ * NOTE: Tokens expire after 30 days. Call this regularly (e.g. once a day), from day 15 on the API returns a new token.
+ * Before that, the current token is returned unchanged. The old token stops working as soon as a new one is issued.
+ *
+ * @param {function} onError - Optional: An function that will be called if somthing went wrong
+ * @returns {object|any} - An object containing the complete response of the API or anything else if an error occured
+ */
+export async function refreshToken (onError = (res) => {}) {
+    const res = await fetch(_buildURL('refresh-token'), {
+        method: 'GET',
+        headers: _headers()
+    })
+    const newResponse = await _handleResponse(res, onError)
+
+    if (newResponse !== undefined && newResponse.hasOwnProperty('Bearer')) {
+        response.token = newResponse.Bearer
+    }
+    return newResponse
+}
+
 function _buildURL (endpoint) {
     return `https://${domain}/api/${version}/${endpoint}`
 }
@@ -124,7 +145,7 @@ function _buildURL (endpoint) {
 function _headers () {
     let authorization = {}
     try {
-        authorization = {Authorization: `Token ${response.token}`}
+        authorization = {Authorization: `Bearer ${response.token}`}
     } catch {}
     return {
         Accept: 'application/json',

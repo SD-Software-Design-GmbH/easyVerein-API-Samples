@@ -1,7 +1,7 @@
 <?php
 
 # Set the API version
-$apiVersion = 'stable'
+$apiVersion = 'stable';
 
 # First ask the user to enter a path to a json and the id of the user
 $input = readline("Enter the path to a JSON: ");
