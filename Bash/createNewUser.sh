@@ -9,4 +9,4 @@ if ! test -f "$thejson"; then
 fi
 
 # If all given values are valid, start the transfer
-curl -X POST https://easyverein.com/api/v3.0/member/ -H 'Authorization: Bearer <YOUR-API-KEY>' -H 'Content-Type: application/json' -d @"$thejson"
+curl -X POST https://easyverein.com/api/stable/member/ -H 'Authorization: Bearer <YOUR-API-KEY>' -H 'Content-Type: application/json' -d @"$thejson"

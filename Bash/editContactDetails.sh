@@ -19,4 +19,4 @@ if ! [[ $theID =~ $con ]]; then
 fi
 
 # If all given values are valid, start the transfer
-curl -X PATCH https://easyverein.com/api/v3.0/contact-details/$theID/ -H 'Authorization: Bearer <YOUR-API-KEY>' -H 'Content-Type: application/json' -d @"$thejson"
+curl -X PATCH https://easyverein.com/api/stable/contact-details/$theID/ -H 'Authorization: Bearer <YOUR-API-KEY>' -H 'Content-Type: application/json' -d @"$thejson"

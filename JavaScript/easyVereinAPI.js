@@ -4,7 +4,7 @@
 */
 
 let response
-const version = 'v3.0'
+const version = 'stable'
 const domain = 'easyverein.com'
 
 /**
