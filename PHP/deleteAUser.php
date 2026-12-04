@@ -6,7 +6,7 @@ $apiVersion = 'stable';
 # First ask the user to enter the id of the user
 $memberID = readline("Please enter the member ID: ");
 if (!is_numeric($memberID)) {
-    die("You gave me a wrong ID");
+    die("Invalid member ID");
 }
 
 # Creating the header with the Token in it

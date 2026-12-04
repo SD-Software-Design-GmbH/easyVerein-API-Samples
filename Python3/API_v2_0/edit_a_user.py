@@ -21,13 +21,13 @@ if file.endswith(".js") and is_integer(user):
             raw_data = json_file_data.read()
             data = json.loads(raw_data)
     except FileNotFoundError:
-        print("Don't tell me a lie!")
+        print("File not found.")
         quit()
     except IOError:
-        print("I have decided and I want to die!")
+        print("Could not read the file.")
         quit()
     except json.decoder.JSONDecodeError:
-        print("Bah, I dont like that kind of file!")
+        print("The file is not valid JSON.")
         quit()
     # Add a access-token and hand over the json to the server
     header={'Authorization': 'Bearer <YOUR-API-KEY>'}
@@ -35,6 +35,6 @@ if file.endswith(".js") and is_integer(user):
     print(request.headers)
     print(request.status_code)
 elif is_integer(user):
-    print("Well, you need to give me a json!")
+    print("Please enter the path to a .json file.")
 else:
-    print("You gave me a wrong ID")
+    print("Invalid member ID")

@@ -18,4 +18,4 @@ if is_integer(user):
     print(request.headers)
     print(request.status_code)
 else:
-    print("You gave me a wrong ID")
+    print("Invalid member ID")

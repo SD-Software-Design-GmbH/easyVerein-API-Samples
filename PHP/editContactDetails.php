@@ -7,9 +7,9 @@ $apiVersion = 'stable';
 $input = readline("Enter the path to a JSON: ");
 $contactDetailsID = readline("Please enter the contact-details ID: ");
 if (!is_numeric($contactDetailsID)) {
-    die("You gave me a wrong ID");
+    die("Invalid member ID");
 }
-$file = fopen("$input", "r") or die("Don't tell me a lie!");
+$file = fopen("$input", "r") or die("File not found.");
 $data = fread($file, filesize("$input"));
 fclose($file);
 
