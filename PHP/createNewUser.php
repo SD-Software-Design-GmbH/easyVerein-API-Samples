@@ -5,7 +5,7 @@ $apiVersion = 'stable';
 
 # First ask the user to enter a path to a json and the id of the user
 $input = readline("Enter the path to a JSON: ");
-$file = fopen("$input", "r") or die("Don't tell me a lie!");
+$file = fopen("$input", "r") or die("File not found.");
 $data = fread($file, filesize("$input"));
 fclose($file);
 
