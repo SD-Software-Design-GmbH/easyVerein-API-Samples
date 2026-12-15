@@ -1,26 +1,21 @@
-# Because there are some questions about how to request a file (like the _profilePicture) here is an example for such a request
+"""Download the profile picture of a member.
 
-import requests
+File fields contain a URL. The download needs the same Authorization header as
+every other request, otherwise you get the login page instead of the file.
+
+Documentation: https://docs.easyverein.com/api/basics#datei-upload-und-download
+"""
+
+import api
 
 
-header={
-    'Authorization': 'Bearer <YOUR-API-KEY>',
-    'Accept': 'application/json, image/*'
-}
+def download_profile_picture(member_id, file_name):
+    member = api.get(f"member/{member_id}", query="{_profilePicture}")
+    picture = api.request("GET", member["_profilePicture"])
+    with open(file_name, "wb") as file:
+        file.write(picture.content)
 
-# Get the entries as json from the server
-res = requests.get('https://easyverein.com/api/v2.0/member/', headers=header)
 
-# Extract the first entry of the responded entries
-all_entries = res.json()
-some_entry = all_entries.get('results')[0]
-
-# get the url of the profilePicture
-url = some_entry.get('_profilePicture')
-print(url)
-
-# Get the image
-image = requests.get(url, headers=header, stream=True)
-
-# The raw image, write it to a file to use it
-print(image)
+if __name__ == "__main__":
+    download_profile_picture(123, "picture.png")
+    print("Saved picture.png")

@@ -1,29 +1,19 @@
-import json
-import requests
+"""Change the data of a membership.
 
-# First ask the user to enter a path to a json and the id of the user
-file = input("Enter the path to a JSON: ")
-user = input("Please enter the member ID: ")
-if file.endswith(".json") and user.isdigit():
-    try:
-        with open(file, 'r') as json_file_data:
-            raw_data = json_file_data.read()
-            data = json.loads(raw_data)
-    except FileNotFoundError:
-        print("File not found.")
-        quit()
-    except IOError:
-        print("Could not read the file.")
-        quit()
-    except json.decoder.JSONDecodeError:
-        print("The file is not valid JSON.")
-        quit()
-    # Add a access-token and hand over the json to the server
-    header={'Authorization': 'Bearer <YOUR-API-KEY>'}
-    request = requests.patch(f'https://easyverein.com/api/v3.0/member/{user}/', headers=header, json=data)
-    print(request.headers)
-    print(request.status_code)
-elif user.isdigit():
-    print("Please enter the path to a .json file.")
-else:
-    print("Invalid member ID")
+PATCH changes only the fields you send. Name and address belong to the
+contact, see edit_contact_details.py.
+
+Documentation: https://docs.easyverein.com/api/basics#http-methoden
+"""
+
+import api
+
+
+def edit_member(member_id, changes):
+    return api.patch(f"member/{member_id}", changes)
+
+
+if __name__ == "__main__":
+    # Dates have the format YYYY-MM-DD, None removes a date
+    member = edit_member(123, {"join_date": "2027-01-01", "resignation_date": None})
+    print(member["join_date"], member["resignation_date"])

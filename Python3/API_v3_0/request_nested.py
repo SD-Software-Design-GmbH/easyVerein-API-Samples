@@ -1,28 +1,29 @@
-import requests
+"""Load a member with contact, groups and custom fields in one request.
+
+Groups and custom fields are connected by an assignment: the member refers to
+the assignment, and the assignment to the group or to the definition of the field.
+
+Documentation: https://docs.easyverein.com/api/data-model
+"""
+
+import api
+
+FIELDS = (
+    "{id,membership_number,"
+    "contact_details{name,primary_email},"
+    "member_groups{start,end,member_group{name}},"
+    "custom_fields{value,custom_field{name}}}"
+)
 
 
-header={'Authorization': 'Bearer <YOUR-API-KEY>'}
+def get_member(member_id):
+    return api.get(f"member/{member_id}", query=FIELDS)
 
-# Request members
-nested_member_requests = [
-    '{id,contact_details{id,name},org{id,name,short},email,membership_number}',
-    '{id,email,payment_amount,custom_fields{id,org{id,short},user_object,custom_field{name},value}}'
-]
 
-# Request contact-details
-nested_contact_details_requests = [
-    '{id,org,name,age,custom_fields{id,value}}',
-    '{id,custom_fields{address_object{custom_fields{address_object{id}}}}}'
-]
-
-response = [None] * 2
-# Get the entries as json from the server
-for nested_member_request, nested_contact_details_request in zip(nested_member_requests, nested_contact_details_requests):
-    response[0] = requests.get('https://easyverein.com/api/v3.0/member?query={query}'.format(query=nested_member_request), headers=header)
-    response[1] = requests.get('https://easyverein.com/api/v3.0/contact-details?query={query}'.format(query=nested_contact_details_request), headers=header)
-
-    for res in response:
-        if res.status_code == 200 and len(res.content) < 500:
-            print(res.content)
-        else:
-            print(res.status_code)
+if __name__ == "__main__":
+    member = get_member(123)
+    print(member["contact_details"]["name"])
+    for assignment in member["member_groups"]:
+        print("Group:", assignment["member_group"]["name"])
+    for field in member["custom_fields"]:
+        print(f"{field['custom_field']['name']}: {field['value']}")

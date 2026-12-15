@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+.venv/
+*.key
+last-run.txt
+bookings.csv
+picture.png
+invoice.pdf
