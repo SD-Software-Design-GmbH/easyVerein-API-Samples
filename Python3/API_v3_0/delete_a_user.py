@@ -1,12 +1,25 @@
-import requests
+"""Delete a member and restore it.
 
-# First ask the user to enter the id of the user
-user = input("Please enter the member ID: ")
-if user.isdigit():
-    # Add a access-token and hand over the delete request to the server
-    header={'Authorization': 'Bearer <YOUR-API-KEY>'}
-    request = requests.delete(f'https://easyverein.com/api/v3.0/member/{user}/', headers=header)
-    print(request.headers)
-    print(request.status_code)
-else:
-    print("Invalid member ID")
+Deleted entries are kept in the wastebasket, by default for 30 days. The slash
+after the name of the endpoint is required there.
+
+Documentation: https://docs.easyverein.com/api/delta-sync#geloschte-eintrage
+"""
+
+import api
+
+
+def delete_member(member_id):
+    api.delete(f"member/{member_id}")
+
+
+def restore_member(member_id):
+    api.patch(f"wastebasket/member/{member_id}", {})
+
+
+if __name__ == "__main__":
+    delete_member(123)
+    print("The member is in the wastebasket")
+
+    restore_member(123)
+    print("The member is back")

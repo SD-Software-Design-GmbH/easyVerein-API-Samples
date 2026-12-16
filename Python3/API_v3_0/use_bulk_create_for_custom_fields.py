@@ -1,33 +1,28 @@
-# In newer versions (v1.5) of the api some endpoints like the /member/{userPk}/custom-fields can be used with a bulk-create and bulk-update
-# For further information and to check which endpoints are enabled for the bulk actions see the documentation (https://easyverein.com/api/)
+"""Set a custom field for several members in one request.
 
-import requests
+A bulk request counts as one request for the rate limit. It is not atomic:
+valid entries are saved even if others fail. The API then answers with the
+status 400 and lists the result of every entry.
 
-header={
-    'Authorization': 'Bearer <YOUR-API-KEY>'
-}
+This creates new values. If a member already has a value for the field, change
+it with PATCH on `member-custom-field-assignment/bulk-update` and its `id`.
 
-data = {
-    'entries': [
-        # Inside the entries list, the entries are nothing more like a normal post/patch body for the specific endpoint
-        {
-            'custom_field': 53851,
-            'value': 'Linuxmasterrace'
-        },
-        {
-            'custom_field': 53852,
-            'value': 'I like trains'
-        }
-    ]
-}
+Documentation: https://docs.easyverein.com/api/basics#massenoperationen-bulk
+"""
 
-# First ask the user to enter the id of the user
-user = input("Please enter the member ID: ")
+import api
 
-if user.isdigit():
-    # Assuming that the member already exist
-    response = requests.post(f'https://easyverein.com/api/v3.0/member/{user}/custom-fields/bulk-create', json=data, headers=header)
 
-    assert response.status_code == 200
-else:
-    print("Invalid member ID")
+def set_custom_field(custom_field_id, values):
+    return api.post("member-custom-field-assignment/bulk-create", {
+        "entries": [
+            # Values are always text, also for numbers and checkboxes
+            {"user_object": member_id, "custom_field": custom_field_id, "value": value}
+            for member_id, value in values.items()
+        ],
+    })
+
+
+if __name__ == "__main__":
+    results = set_custom_field(456, {123: "XL", 124: "M"})
+    print("Saved", len(results), "values")

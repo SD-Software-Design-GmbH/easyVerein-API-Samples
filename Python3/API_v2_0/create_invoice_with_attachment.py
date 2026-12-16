@@ -1,33 +1,35 @@
-import requests
+"""Create an invoice with items and attach a PDF.
 
-header={
-    'Authorization': 'Bearer <YOUR-API-KEY>',
-}
+The invoice has to stay a draft until everything is complete. Once `isDraft`
+is false, items and file can no longer be changed.
 
-# First create an invoice that is editable
-data = {
-    'invNumber': 123,
-    'receiver': 'someone',
-    'totalPrice': 13.37,
-    'isDraft': True # This is needed to patch the file later for the invoice
-}
+Documentation: https://docs.easyverein.com/api/basics#datei-upload-und-download
+"""
 
-url = 'https://easyverein.com/api/v2.0/invoice'
-response = requests.post(url, json=data, headers=header)
-invoice_id = response.json().get('id')
-url = f'{url}/{invoice_id}'
+import api
 
-header['Content-Disposition'] = 'name="file"; filename="file.pdf"'
 
-# The file can be a picture or a pdf
-files = {'path': open('/path/to/your/file.pdf', 'rb+')}
-response = requests.patch(url, files=files, headers=header)
+def create_invoice(contact_id, description, items, pdf):
+    invoice = api.post("invoice/create-invoice", {
+        # "revenue" for an invoice to somebody, "expense" for one you received
+        "kind": "revenue",
+        "relatedAddress": contact_id,
+        "description": description,
+        "invoiceItems": items,
+        # The API does not add up the items
+        "totalPrice": sum(item["quantity"] * item["unitPrice"] for item in items),
+        "isDraft": True,
+    })
+    return api.upload(f"invoice/{invoice['id']}", "path", pdf)
 
-# Set the invoice to be no draft - The invoice cannot be changed after this step
-data = {
-    'isDraft': False
-}
 
-response = requests.patch(url, json=data, headers=header)
+if __name__ == "__main__":
+    items = [
+        {"title": "Mitgliedsbeitrag", "quantity": 1, "unitPrice": 60},
+        {"title": "Trikot", "quantity": 2, "unitPrice": 19.5},
+    ]
+    invoice = create_invoice(123, "Mitgliedsbeitrag 2027", items, "invoice.pdf")
+    print("Created draft", invoice["id"], "over", invoice["totalPrice"])
 
-print(response)
+    # Finish the invoice when it is complete:
+    # api.patch(f"invoice/{invoice['id']}", {"isDraft": False})

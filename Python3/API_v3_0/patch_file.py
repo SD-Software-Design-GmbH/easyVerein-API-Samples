@@ -1,18 +1,18 @@
-import requests
+"""Upload the profile picture of a member.
 
-header={
-    'Authorization': 'Bearer <YOUR-API-KEY>',
-    'Content-Disposition': 'name="file"; filename="file.png"'
-}
+Files can only be added to an existing entry, with PATCH and as
+multipart/form-data. The name of the form field is the name of the API field.
 
-# The files must be a dictionary with the key of the field of the picture
-with open('/path/to/your/file.png', 'rb+') as file_to_upload:
-    files = {'profile_picture': file_to_upload}
+Documentation: https://docs.easyverein.com/api/basics#datei-upload-und-download
+"""
 
-    # First ask for the id of the user to change the profile picture for
-    user = input("Please enter the member ID: ")
+import api
 
-    url = f'https://easyverein.com/api/v3.0/member/{user}/'
-    response = requests.patch(url, files=files, headers=header)
-    print(response.status_code)
-    print(response.json())
+
+def upload_profile_picture(member_id, file_name):
+    return api.upload(f"member/{member_id}", "profile_picture", file_name)
+
+
+if __name__ == "__main__":
+    member = upload_profile_picture(123, "picture.png")
+    print(member["profile_picture"])

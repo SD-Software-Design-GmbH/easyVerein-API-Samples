@@ -1,28 +1,36 @@
-import json
-import requests
+"""Create a member.
+
+A member consists of two entries: the contact with name and address, and the
+membership itself. The contact has to exist first.
+
+With `"_isApplication": True` in the second request, this creates a membership
+application instead.
+
+Documentation: https://docs.easyverein.com/api/data-model#mitglied-anlegen
+"""
+
+import api
 
 
-# First ask the user to enter a path to a json
-file = input("Enter the path to a JSON:")
-if file.endswith(".js"):
+def create_member(first_name, family_name, email, join_date):
+    contact = api.post("contact-details", {
+        "firstName": first_name,
+        "familyName": family_name,
+        "privateEmail": email,
+    })
     try:
-        # Try to open the given file, extract the data and check if the given file is a valid json
-        with open(file, 'r') as json_file_data:
-            raw_data = json_file_data.read()
-            data = json.loads(raw_data)
-    except FileNotFoundError:
-        print("File not found.")
-        quit()
-    except IOError:
-        print("Could not read the file.")
-        quit()
-    except json.decoder.JSONDecodeError:
-        print("The file is not valid JSON.")
-        quit()
-    # Add a access-token and hand over the json to the server
-    print("The given file seems to be valid, doing the transfer...")
-    header={'Authorization': 'Bearer <YOUR-API-KEY>'}
-    request = requests.post('https://easyverein.com/api/v2.0/member/', headers=header, json=data)
-    print(request.status_code)
-else:
-    print("Please enter the path to a .json file.")
+        return api.post("member", {
+            "contactDetails": contact["id"],
+            # The login name of the member, it can be used only once
+            "emailOrUserName": email,
+            "joinDate": join_date,
+        })
+    except api.ApiError:
+        # Otherwise a contact without a member would be left over
+        api.delete(f"contact-details/{contact['id']}")
+        raise
+
+
+if __name__ == "__main__":
+    member = create_member("Erika", "Mustermann", "erika@example.org", "2027-01-01")
+    print("Created member", member["id"])
